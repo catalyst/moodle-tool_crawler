@@ -5,9 +5,10 @@ on: [push, pull_request]
 
 jobs:
   ci:
-    uses: catalyst/catalyst-moodle-workflows/.github/workflows/ci.yml@main
+    uses: catalyst/catalyst-moodle-workflows/.github/workflows/ci.yml@fix-any_version-issue
     secrets: inherit
     permissions:
       contents: write
     with:
       disable_behat: true
+      internal_workflow_branch: fix-any_version-issue
