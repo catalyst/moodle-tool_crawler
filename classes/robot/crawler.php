@@ -23,6 +23,7 @@
  */
 
 namespace tool_crawler\robot;
+
 use tool_crawler\local\url;
 
 defined('MOODLE_INTERNAL') || die();
