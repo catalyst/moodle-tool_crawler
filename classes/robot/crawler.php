@@ -23,6 +23,7 @@
  */
 
 namespace tool_crawler\robot;
+
 use tool_crawler\local\url;
 
 defined('MOODLE_INTERNAL') || die();
@@ -1251,7 +1252,8 @@ class crawler {
                 if ($firstheaderline) {
                     // This code path will erroneously be triggered in the case of trailers. Not a big problem, especially not in
                     // the case of well-formed trailers. But we will then reset $httpmsg a bit too early.
-                    if (preg_match('@^HTTP/[^ ]+ ([0-9]+) ([^\r\n]*)@', $header, $headerparts)) { // HTTP status-line.
+                    if (preg_match('@^HTTP/[^ ]+ ([0-9]+) ([^\r\n]*)@', $header, $headerparts)) {
+                        // HTTP status-line.
                         $httpmsg = clean_param($headerparts[2], PARAM_TEXT);
                     } else {
                         $httpmsg = '';
@@ -1361,7 +1363,8 @@ class crawler {
                     // We have cancelled the download _during final body parsing_, because the resource was too large.
                     // Can only happen on external resources.
 
-                    if ($ishtml) { // Also related to issue #13.
+                    // Also related to issue #13.
+                    if ($ishtml) {
                         // The document title can even be extracted by simple_html_dom from a partially received HTML document.
                         // Title extraction will only be attempted by the caller if the final HTTP status-code signals success.
 
@@ -1429,7 +1432,8 @@ class crawler {
                 } else {
                     // Linked resource has been downloaded using HTTP GET.
 
-                    if ($ishtml) { // Related to Issue #13.
+                    // Related to Issue #13.
+                    if ($ishtml) {
                         // May need a significant amount of memory as the data is temporarily stored twice.
                         $data = implode($chunks);
                         unset($chunks); // Allow to free memory.
