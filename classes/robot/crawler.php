@@ -167,7 +167,12 @@ class crawler {
             $botuser->country    = 'AU';
             $botuser->mnethostid = $CFG->mnet_localhost_id;
 
-            $botuser->id = user_create_user($botuser, false, false);
+            // user_create_user() is deprecated since Moodle 5.3 (MDL-82650).
+            if (method_exists(\core\user::class, 'create_user')) {
+                $botuser->id = \core\user::create_user($botuser, false, false);
+            } else {
+                $botuser->id = user_create_user($botuser, false, false);
+            }
 
             return $botuser;
         }
