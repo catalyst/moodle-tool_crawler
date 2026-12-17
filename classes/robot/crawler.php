@@ -186,6 +186,12 @@ class crawler {
             return $rel;
         }
 
+        // Protocol-relative URLs (e.g. '//example.com/path') point to another host
+        // and only take the scheme from the base URL.
+        if ($rel && substr($rel, 0, 2) === '//') {
+            return parse_url($base, PHP_URL_SCHEME) . ':' . $rel;
+        }
+
         // Handle links which are only queries or anchors.
         if ($rel && ($rel[0] == '#' || $rel[0] == '?')) {
             return $base . $rel;
