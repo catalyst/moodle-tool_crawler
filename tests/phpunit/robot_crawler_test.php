@@ -107,6 +107,15 @@ final class robot_crawler_test extends \advanced_testcase {
                 'links' => [
                     '/sub2/bar.php?id=34' => 'http://test.com/sub2/bar.php?id=34',
                     '/sub2/bar.php?id=34&foo=bar' => 'http://test.com/sub2/bar.php?id=34&foo=bar',
+                    '//elsewhere.com/path/' => 'http://elsewhere.com/path/',
+                ],
+            ],
+            [
+                'base' => 'https://test.com/sub1/foo.php?id=12',
+                'links' => [
+                    '//elsewhere.com/path/file.js' => 'https://elsewhere.com/path/file.js',
+                    '//elsewhere.com/embed/?v=1&t=2' => 'https://elsewhere.com/embed/?v=1&t=2',
+                    '//test.com/sub2/bar.php' => 'https://test.com/sub2/bar.php',
                 ],
             ],
         ];
