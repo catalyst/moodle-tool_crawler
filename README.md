@@ -34,6 +34,7 @@ Since the plugin cronjob comes in from outside it needs to authenticate in Moodl
 
 | Moodle version     | Branch                |
 | ------------------ | --------------------- |
+| Moodle 5.0+        | MOODLE_503_STABLE     |
 | Moodle 3.10 - 4.5+ | MOODLE_310_STABLE     |
 | Moodle 3.4 to 3.9  | master                |
 | Totara 12+         | master                |
