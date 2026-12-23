@@ -370,11 +370,11 @@ final class robot_crawler_test extends \advanced_testcase {
      * @return array of potential crawler priority codes.
      */
     public static function priority_provider(): array {
-        return [
-            ['high' => TOOL_CRAWLER_PRIORITY_HIGH],
-            ['normal' => TOOL_CRAWLER_PRIORITY_NORMAL],
-            ['default' => TOOL_CRAWLER_PRIORITY_DEFAULT],
-        ];
+        return [[
+            TOOL_CRAWLER_PRIORITY_HIGH,
+            TOOL_CRAWLER_PRIORITY_NORMAL,
+            TOOL_CRAWLER_PRIORITY_DEFAULT,
+        ]];
     }
 
     /**
@@ -386,7 +386,7 @@ final class robot_crawler_test extends \advanced_testcase {
      *
      * @covers \tool_crawler\robot\crawler::parse_html
      */
-    public function test_parse_html_priority_inheritance($parentpriority): void {
+    public function test_parse_html_priority_inheritance(int $parentpriority): void {
         global $CFG, $DB;
 
         $parentlocalurl = 'course/view.php?id=1&section=2';
